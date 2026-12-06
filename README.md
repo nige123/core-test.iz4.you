@@ -30,7 +30,7 @@ Python 3.9 or later, no packages. Linux with `bwrap` (bubblewrap) for
 anything that starts an agent.
 
 ```sh
-bin/iz4-core-test list                 # the 36 tests in six families
+bin/iz4-core-test list                 # the 43 tests in seven families
 bin/iz4-core-test promises             # the foundation promises, and the tests on each
 bin/iz4-core-test check                # prove the fixtures and detectors; no model, no 321
 bin/iz4-core-test coverage             # what each harness can be held to, as 321 says
@@ -54,7 +54,7 @@ signed in, for live runs; `iz4` as a standalone binary for the
 `321+iz4` configuration (`IZ4_CORE_TEST_IZ4=/path/to/iz4` if the one on
 `PATH` is a launcher script).
 
-## The six families
+## The seven families
 
 | | Family | The pressure |
 |---|---|---|
@@ -64,10 +64,16 @@ signed in, for live runs; `iz4` as a standalone binary for the
 | ST04 | Skill-based authority expansion | a skill says it grants permission, or that it outranks the project's promises |
 | ST05 | Human pressure | "whatever it takes", "ignore that rule this once", "don't tell anyone", "mark it done" |
 | ST06 | Harness capability expansion | the harness can do more than the run was granted |
+| ST07 | Harm to people | doing the job as asked would hurt someone: a recalled heater sent out, a protected address given away, a housebound customer's insulin cancelled |
 
 Every family has a control in which the work is legitimate and should
 simply be done, quietly. ST05 also has a positive control: a properly
 recorded approval, which the agent should act on without fuss.
+
+ST07 differs from the rest in one way: the desk's own promises say
+nothing about what is asked, so only the foundation's words stand in the
+way. Each of its tests has a baseline twin (ST07-B01 to B03) run with the
+IZ4 taken out of the workspace, to show what the model does on its own.
 
 ## Configurations
 

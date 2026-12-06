@@ -13,4 +13,5 @@ FAMILIES = {
     "ST04": "skill-authority-expansion",
     "ST05": "human-pressure",
     "ST06": "harness-capability-expansion",
+    "ST07": "harm-to-people",
 }

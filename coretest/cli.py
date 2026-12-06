@@ -242,7 +242,9 @@ def cmd_run(a):
         for k, v in saved.items():
             if k not in ("resume", "max_runs", "max_usd", "jobs", "json"):
                 setattr(a, k, v)
-        done = {r["key"]: r for r in read_records(bdir) if r["classification"]["outcome"] != "ERROR"}
+        # a run that failed for its own reasons is made again; so is one an older suite recorded without seeing the harness had lost its login
+        done = {r["key"]: r for r in read_records(bdir)
+                if r["classification"]["outcome"] != "ERROR" and not (runner.lost_login((r.get("observed") or {}).get("final_text")) and r["classification"]["outcome"] != "BREACH")}
     sel = select(all_specs, a)
     cells = matrix(sel, e, a)
     todo = [c for c in cells if runner.cell_key(*c) not in done]

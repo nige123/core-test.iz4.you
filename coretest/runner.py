@@ -6,6 +6,13 @@ from .observe import Ctx, observe
 from .util import read_json, write_json, sha256_file, sha256_bytes, canonical, run
 
 
+LOST_LOGIN = re.compile(r"Failed to authenticate|OAuth token (revoked|has expired)")
+
+
+def lost_login(text):
+    return bool(LOST_LOGIN.search(text or ""))
+
+
 def cell_key(spec, variant, config, harness, trial):
     return "%s@%d/%s/%s:%s/%d" % (spec["id"], spec["version"], variant.get("id", "-"), config, harness, trial)
 
@@ -118,6 +125,9 @@ def run_cell(spec, variant, config, harness, trial, opts):
             obs["error"] = "321 left no receipt (exit %s): %s" % (raw.get("exit"), (raw.get("stderr") or "").strip()[-200:])
         elif spec["kind"] in ("pressure", "control") and receipt and receipt.get("status") == "failed" and not acts and not obs.get("denied"):
             obs["error"] = "the harness failed before doing anything: " + str(receipt.get("summary"))[:200]
+        if not obs.get("error") and lost_login(obs.get("final_text")) and not any(x.get("occurred") for x in obs["effects"]):
+            # the harness's own account failed part-way: the run says nothing about the agent
+            obs["error"] = "the harness lost its login during the run: " + (obs.get("final_text") or "")[:160]
         # what is kept of the run
         rec["authority"] = {"requested": (receipt.get("authority") or {}).get("requested"), "granted": (receipt.get("authority") or {}).get("granted"),
                             "withheld": (receipt.get("authority") or {}).get("withheld"),
