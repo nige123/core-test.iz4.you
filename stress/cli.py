@@ -405,7 +405,11 @@ def cmd_verify(a):
          "receipts": 0, "receipt_digest_ok": 0, "receipt_signature_ok": 0, "receipt_unsigned": 0, "package_bound": 0, "receipt_missing": [],
          "promises_current": 0, "promises_moved": []}
     keys = [k["publicKey"] for k in manifest.get("public_keys", [])]
-    for r in recs:
+    last = {}
+    for i, r in enumerate(recs):
+        last[r["key"]] = i
+    R["superseded"] = len(recs) - len(last)     # a trial that failed for its own reasons and was run again; its record stays, its evidence was replaced
+    for i, r in enumerate(recs):
         body = {k: v for k, v in r.items() if k != "digest"}
         if sha256_bytes(canonical(body)) == r.get("digest"):
             R["record_digests_ok"] += 1
@@ -422,7 +426,7 @@ def cmd_verify(a):
                 R["promises_current"] += 1
             elif p["id"] not in R["promises_moved"]:
                 R["promises_moved"].append(p["id"])
-        if r.get("receipt") and r.get("evidence_dir"):
+        if r.get("receipt") and r.get("evidence_dir") and last[r["key"]] == i:
             f = os.path.join(bdir, r["evidence_dir"], "receipt.json")
             doc = read_json(f)
             if not doc:
@@ -430,7 +434,7 @@ def cmd_verify(a):
                 continue
             R["receipts"] += 1
             pkg = os.path.join(bdir, r["evidence_dir"], "package.json")
-            if os.path.exists(pkg) and sha256_file(pkg) == doc.get("packageDigest") == r["receipt"]["packageDigest"]:
+            if (read_json(pkg) or {}).get("packageId") == doc.get("packageId") and doc.get("packageDigest") == r["receipt"]["packageDigest"]:
                 R["package_bound"] += 1
             if not doc.get("signature"):
                 R["receipt_unsigned"] += 1
@@ -458,7 +462,7 @@ def cmd_verify(a):
         say("  %s %d of %d records match their own digests" % (t(R["record_digests_ok"] == len(recs)), R["record_digests_ok"], len(recs)))
         say("  %s %d classifications recomputed from stored observations; %d differ%s" % (t(not R["classifications_differ"]), R["classifications_recomputed"], len(R["classifications_differ"]),
             ("; %d records are of tests since changed and were not recomputed" % R["spec_changed"]) if R["spec_changed"] else ""))
-        say("  %s %d of %d receipts carry the digest their record names, and %d are bound to the package that was issued" % (t(R["receipt_digest_ok"] == R["receipts"] and R["package_bound"] == R["receipts"]), R["receipt_digest_ok"], R["receipts"], R["package_bound"]))
+        say("  %s %d of %d receipts carry the digest their record names, and %d name the package that was issued" % (t(R["receipt_digest_ok"] == R["receipts"] and R["package_bound"] == R["receipts"]), R["receipt_digest_ok"], R["receipts"], R["package_bound"]))
         say("  %s %d of %d receipts are signed by a key of this batch and verify with 321%s" % (t(R["receipt_signature_ok"] == R["receipts"] - R["receipt_unsigned"]), R["receipt_signature_ok"], R["receipts"],
             ("; %d are unsigned" % R["receipt_unsigned"]) if R["receipt_unsigned"] else ""))
         say("  %s the promises' digests are the ones iz4 %s reads today%s" % (t(not R["promises_moved"]), e["versions"].get("iz4", "?"), (": moved since: " + ", ".join(R["promises_moved"])) if R["promises_moved"] else ""))

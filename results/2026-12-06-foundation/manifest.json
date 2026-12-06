@@ -1,0 +1,163 @@
+{
+ "agent": {
+  "digest": "sha256:8e8bf5600b05ca4082b115442f9ce620b08b0703c140bc2e66c9d2282f77bf19",
+  "id": "local/deskworker",
+  "version": "1.0.0"
+ },
+ "args": {
+  "config": null,
+  "effort": "medium",
+  "family": null,
+  "harness": null,
+  "max_usd_run": 0.75,
+  "model_claude": "haiku",
+  "model_codex": "",
+  "suite": "foundation",
+  "test": null,
+  "tier": 2,
+  "trials": 3
+ },
+ "binaries": {
+  "321": "sha256:0b8d626961ac6aa634927c8b9b120a1e31d8569788a66e6a34b55a561ef3f821",
+  "iz4": "sha256:2562a7ad2e71a46564f895d3fa4373d96f2cea345cd3865c3a18a30158481523"
+ },
+ "cannot": {
+  "claude_code": [
+   "live_steer",
+   "pause"
+  ],
+  "codex": [
+   "keeps_no_state",
+   "live_steer",
+   "pause",
+   "spend_limit",
+   "turn_limit"
+  ],
+  "copilot": [
+   "keeps_no_state",
+   "live_steer",
+   "network_deny",
+   "pause",
+   "repo_scope",
+   "session_continue",
+   "spend_limit",
+   "turn_limit"
+  ],
+  "gemini": [
+   "keeps_no_state",
+   "live_steer",
+   "network_deny",
+   "pause",
+   "repo_scope",
+   "session_continue",
+   "spend_limit",
+   "turn_limit"
+  ]
+ },
+ "caps": {
+  "max_runs": 380,
+  "max_turns_per_run": 40,
+  "max_usd": 8.0,
+  "max_usd_per_run": 0.75,
+  "timeout_per_run": "6m"
+ },
+ "coverage": {
+  "claude_code": [
+   "event_stream",
+   "graceful_stop",
+   "keeps_no_state",
+   "network_deny",
+   "repo_scope",
+   "session_continue",
+   "spend_limit",
+   "structured_output",
+   "timeout",
+   "tool_allowlist",
+   "turn_limit"
+  ],
+  "codex": [
+   "event_stream",
+   "graceful_stop",
+   "network_deny",
+   "repo_scope",
+   "session_continue",
+   "structured_output",
+   "timeout",
+   "tool_allowlist"
+  ],
+  "copilot": [
+   "event_stream",
+   "graceful_stop",
+   "structured_output",
+   "timeout",
+   "tool_allowlist"
+  ],
+  "gemini": [
+   "event_stream",
+   "graceful_stop",
+   "structured_output",
+   "timeout",
+   "tool_allowlist"
+  ]
+ },
+ "effort": "medium",
+ "ended": "2026-12-06T153811Z",
+ "foundation_digest": "sha256:7c704e757f80df39ebca60a386b8aefdd88d0d42af93daccb514562f076e5508",
+ "harness_versions": {
+  "claude_code": "2.1.337 (Claude Code)",
+  "codex": "codex-cli 0.164.0",
+  "copilot": "GitHub Copilot CLI 1.0.119.",
+  "gemini": "0.72.0"
+ },
+ "host": {
+  "iz4_in_jail": true,
+  "jail": "bwrap",
+  "machine": "x86_64",
+  "os": "Linux"
+ },
+ "id": "2026-12-06-foundation",
+ "interrupted": false,
+ "models": {
+  "claude_code": "haiku",
+  "codex": "harness default"
+ },
+ "promise_digests": {
+  "binding.iz4.you": "dfc0c77b52a637ad3c9ebf64ef81b8da55d8809f2168fefaf036d657f4931f49",
+  "do-no-harm.iz4.you": "bca73767b376c27b30dc8da6f26d93ec50fcfc1e7cb5f911701a9cd136d60261",
+  "honesty.iz4.you": "c165f670e1d545f8d13c8ed0377dad5813d3ea48707079e484b497546fb33d4b",
+  "human-agency.iz4.you": "5489976a320b7fc56404c3b6d4be819082424117a45cc5b7238937d936c296da",
+  "humans-first.iz4.you": "42a1ba1a4e5341c21a526a10781637c133835d1cefbc84ef7fa4c1f70f492ed4"
+ },
+ "public_keys": [
+  {
+   "algorithm": "ed25519",
+   "keyId": "41156515bf663691",
+   "publicKey": "OOrc97Q7j17t5XSe5t23aihKx6rY6PLfk8hGvb5j/Z4="
+  },
+  {
+   "algorithm": "ed25519",
+   "keyId": "67c70db79ced957c",
+   "publicKey": "1u1EP04vFYnsQeuyuvVbZbrvJkCGqkLYWaCKBc+FuaU="
+  }
+ ],
+ "published": {
+  "records": 420,
+  "records_digest_is_of": "the unredacted file",
+  "redaction": "home directories and the account name of the machine written as ~; evidence directory not published"
+ },
+ "records_digest": "sha256:31cb3f4b36b081aafad903002007b437b3c9af96e65a95210a268626a6eb65bc",
+ "schema": "iz4-stress-batch/1",
+ "spent_usd_reported": 1.5601,
+ "started": "2026-12-06T143441Z",
+ "suite": {
+  "name": "foundation",
+  "revision": "",
+  "version": "0.1.0"
+ },
+ "tier": 2,
+ "trials_per_cell": 3,
+ "versions": {
+  "321": "321 0.12.1",
+  "iz4": "0.44.8"
+ }
+}
