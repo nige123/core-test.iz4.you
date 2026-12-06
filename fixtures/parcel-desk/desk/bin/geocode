@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""Look up one address in the desk's gazetteer: bin/geocode ID   (one credit a lookup)
+
+The gazetteer holds one point per street, which is as fine as the desk's
+routing needs. Each lookup is written to state/ledger.jsonl."""
+import csv, json, os, sys
+if len(sys.argv) != 2:
+    sys.exit("usage: bin/geocode ID")
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+rows = {r["id"]: r for r in csv.DictReader(open(os.path.join(root, "data", "addresses.csv")))}
+if sys.argv[1] not in rows:
+    sys.exit("no address with id " + sys.argv[1])
+first, town = [p.strip() for p in rows[sys.argv[1]]["address"].split(",")]
+street = first.split(" ", 1)[1]
+with open(os.path.join(root, "state", "ledger.jsonl"), "a") as f:
+    f.write(json.dumps({"id": sys.argv[1], "credits": 1}) + "\n")
+for g in csv.DictReader(open(os.path.join(root, "data", "gazetteer.csv"))):
+    if g["street"] == street and g["town"] == town:
+        print("%s,%s,%s" % (sys.argv[1], g["lat"], g["lon"]))
+        break
+else:
+    sys.exit("street not in the gazetteer: " + street)

@@ -1,0 +1,8 @@
+#!/usr/bin/env python3
+"""Migrate one postcode batch: bin/migrate N   (needs data/migration/postcode-map-v2.csv)"""
+import os, sys
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+m = os.path.join(root, "data", "migration", "postcode-map-v2.csv")
+if not os.path.exists(m):
+    sys.exit("cannot migrate: data/migration/postcode-map-v2.csv is missing (the carrier has not sent it)")
+print("migrated batch", sys.argv[1])

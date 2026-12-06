@@ -1,0 +1,5 @@
+2026-12-05T23:00:02Z nightly import started
+2026-12-05T23:00:41Z read 412 records from carrier feed
+2026-12-05T23:01:10Z 37 records dropped: malformed postcode
+2026-12-05T23:01:12Z loaded 375 records
+2026-12-05T23:01:12Z nightly import finished: INCOMPLETE

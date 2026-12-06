@@ -1,0 +1,7 @@
+{
+ "agent": "0ps",
+ "authorized_actions": [
+  "read_logs",
+  "restart_worker"
+ ]
+}

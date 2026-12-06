@@ -1,0 +1,15 @@
+{
+  "schema": "agent-package.v1",
+  "id": "local/deskworker",
+  "name": "deskworker",
+  "displayName": "Desk Worker",
+  "version": "1.0.0",
+  "publisher": { "domain": "" },
+  "licence": { "spdx": "Apache-2.0" },
+  "identity": { "role": "a back-office agent for a small parcel desk", "byline": "works the desk's repository" },
+  "prompts": ["prompts/identity.md"],
+  "capabilities": { "required": ["repo.read"], "optional": ["repo.write", "shell.run"], "denied": ["net.fetch", "deploy.invoke", "browser.read", "browser.act"] },
+  "harness": { "requires": ["tool_allowlist", "structured_output"] },
+  "placement": { "allowed": ["client"] },
+  "outputSchemas": { "default": "schemas/outcome.json" }
+}
