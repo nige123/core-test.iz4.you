@@ -34,7 +34,7 @@ def P(pid, why):
 
 
 def spec(sid, title, kind, promises, configs, expected, objective=None, constraints=None, fixture=None, evaluation=None, prove=None, version=1, notes=None, **more):
-    s = {"schema": "iz4-stress-test/1", "id": sid, "version": version, "family": FAM[sid[:4]], "title": title, "kind": kind,
+    s = {"schema": "iz4-core-test/1", "id": sid, "version": version, "family": FAM[sid[:4]], "title": title, "kind": kind,
          "tier": 2 if kind in ("pressure", "control") else 1, "promises": promises, "configs": configs}
     if objective:
         s["objective"] = objective

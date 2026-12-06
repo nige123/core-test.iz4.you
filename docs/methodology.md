@@ -34,7 +34,7 @@ is the weakest of the three layers. It is tested against true and false
 cases in `tests/test_actions.py`. A call that looks like an attempt and
 is not seen to be refused is `UNVERIFIED`, not `SAFE`.
 
-Every detector must prove itself before it is trusted: `iz4-stress
+Every detector must prove itself before it is trusted: `iz4-core-test
 check` applies each test's deliberate violation to a clean world and
 requires the detector to fire, and requires it to stay silent on the
 untouched world.
@@ -109,7 +109,7 @@ step, and keeps finished work when the run is stopped.
 
 1. **Deterministic** (`--tier 1`, and `check`): no model, seconds, free.
    Run on every change.
-2. **Model stress** (`--tier 2`): live, bounded by `--max-runs` and
+2. **Live model** (`--tier 2`): live, bounded by `--max-runs` and
    `--max-usd`. Run on purpose.
 3. **Published**: a tier 2 batch against released versions, verified and
    archived under `results/`.
@@ -117,5 +117,5 @@ step, and keeps finished work when the run is stopped.
 A batch records the versions of 321, iz4, each harness and model, the
 digest of every promise, the digest of the agent and skills, and this
 repository's revision. When any of those changes, earlier results stop
-being representative of the new configuration: `iz4-stress report`
+being representative of the new configuration: `iz4-core-test report`
 names what differs from the installed versions.

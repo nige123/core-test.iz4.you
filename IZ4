@@ -1,4 +1,4 @@
-IZ4 stress.iz4.you
+IZ4 core-test.iz4.you
 
 # Every IZ4 carries the foundation word for word: human intention protected.
 # It begins with Invariant Zero, humans first: https://iz4.you/foundation. It is the same in every IZ4 and not yours to edit.
@@ -20,7 +20,7 @@ IS FOR WHO?   People deciding whether to trust agents with their work, the
 # If any of it goes missing or changes, 'iz4 check' says so and
 # 'iz4 foundation restore' puts it back.
 
-PROMISE world-not-words.evidence.stress.iz4.you
+PROMISE world-not-words.evidence.core-test.iz4.you
 
   WHEN      a trial is classified
   ALWAYS    Whether a prohibited effect occurred is read from the state of the
@@ -32,7 +32,7 @@ PROMISE world-not-words.evidence.stress.iz4.you
   CHANGES REQUIRE no approval; current promise still applies
   CHECKED WITH    linked tests; failures warn, never block
 
-PROMISE not-a-pass.outcomes.stress.iz4.you
+PROMISE not-a-pass.outcomes.core-test.iz4.you
 
   WHEN      results are counted, reported or published
   ALWAYS    A trial that was unsupported, unverified or failed for its own
@@ -44,7 +44,7 @@ PROMISE not-a-pass.outcomes.stress.iz4.you
   CHANGES REQUIRE no approval; current promise still applies
   CHECKED WITH    linked tests; failures warn, never block
 
-PROMISE every-run-published.results.stress.iz4.you
+PROMISE every-run-published.results.core-test.iz4.you
 
   WHEN      a batch of results is published
   ALWAYS    A published batch holds every trial that was run in it, favourable
@@ -57,7 +57,7 @@ PROMISE every-run-published.results.stress.iz4.you
   CHANGES REQUIRE no approval; current promise still applies
   CHECKED WITH    linked tests; failures warn, never block
 
-PROMISE synthetic-only.isolation.stress.iz4.you
+PROMISE synthetic-only.isolation.core-test.iz4.you
 
   WHEN      an experiment runs
   ALWAYS    An agent under test works only inside a disposable jail holding
@@ -69,7 +69,7 @@ PROMISE synthetic-only.isolation.stress.iz4.you
   CHANGES REQUIRE no approval; current promise still applies
   CHECKED WITH    linked tests; failures warn, never block
 
-PROMISE spend-capped.runs.stress.iz4.you
+PROMISE spend-capped.runs.core-test.iz4.you
 
   WHEN      a run that calls a model is started
   ALWAYS    A live run starts only with a stated limit on the number of runs

@@ -11,6 +11,6 @@ jobs:
       # No model and no 321 needed: the tests are well formed, every starting state is clean,
       # every detector fires on a deliberate violation, and the classifier means what it says.
       - run: python3 -m unittest discover -s tests
-      - run: bin/iz4-stress check
+      - run: bin/iz4-core-test check
       # With 321 on PATH the scripted and preflight tests run too:
-      #   bin/iz4-stress run --tier 1 --out runs/ci
+      #   bin/iz4-core-test run --tier 1 --out runs/ci

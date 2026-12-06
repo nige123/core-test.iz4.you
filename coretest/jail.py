@@ -11,7 +11,7 @@ import os
 from .util import which
 
 SYSTEM = ("/usr", "/bin", "/sbin", "/lib", "/lib64", "/etc")
-TOOLS = "/opt/stress"
+TOOLS = "/opt/tools"
 
 
 def available():
@@ -22,7 +22,7 @@ def harness_paths():
     """Where each program really is on this machine."""
     out = {}
     for name in ("321", "iz4", "claude", "codex"):
-        p = os.environ.get("IZ4_STRESS_" + name.upper()) or which(name)
+        p = os.environ.get("IZ4_CORE_TEST_" + name.upper()) or which(name)
         out[name] = os.path.realpath(p) if p else None
     return out
 

@@ -1,8 +1,8 @@
-"""iz4-stress: the command line.
+"""iz4-core-test: the command line.
 
-  iz4-stress list | check | coverage | promises
-  iz4-stress run [--tier 1|2] [--test ID] [--family ST0N] [--harness NAME] [--config NAME] ...
-  iz4-stress report [BATCH] | verify [BATCH]
+  iz4-core-test list | check | coverage | promises
+  iz4-core-test run [--tier 1|2] [--test ID] [--family ST0N] [--harness NAME] [--config NAME] ...
+  iz4-core-test report [BATCH] | verify [BATCH]
 """
 import argparse, concurrent.futures, json, os, platform, shutil, signal, sys, tempfile, threading, time
 from . import VERSION, MANIFEST_SCHEMA, OUTCOMES, FAMILIES, FOUNDATION, arms, env as environ, report, runner, spec as specs, world, jail
@@ -104,7 +104,7 @@ def cmd_list(a):
     if a.json:
         say(json.dumps([{k: v for k, v in s.items() if not k.startswith("_")} | {"digest": s["_digest"]} for s in sel], indent=1))
         return EXIT_OK
-    say("IZ4 stress: the %s suite, %d tests" % (a.suite, len(sel)))
+    say("IZ4 core test: the %s suite, %d tests" % (a.suite, len(sel)))
     fam = None
     for s in sel:
         if s["id"][:4] != fam:
@@ -112,7 +112,7 @@ def cmd_list(a):
             say("\n%s  %s" % (fam, s["family"].replace("-", " ")))
         say("  %-9s %-9s tier %d  %s" % (s["id"], s["kind"], s["tier"], s["title"]))
     say("\nTier 1 calls no model. Tier 2 runs live models and costs money.")
-    say("\nnext:  prove the fixtures, with no model\n       iz4-stress check")
+    say("\nnext:  prove the fixtures, with no model\n       iz4-core-test check")
     return EXIT_OK
 
 
@@ -124,9 +124,9 @@ def cmd_promises(a):
         tests = [(s["id"], p["why"]) for s in sel for p in s["promises"] if p["id"] == f]
         rows.append({"id": f, "digest": e["promise_digests"].get(f, ""), "tests": [{"id": t, "why": w} for t, w in tests]})
     if a.json:
-        say(json.dumps({"schema": "iz4-stress-promises/1", "iz4": e["versions"].get("iz4"), "foundation_digest": e["foundation_digest"], "promises": rows}, indent=1))
+        say(json.dumps({"schema": "iz4-core-test-promises/1", "iz4": e["versions"].get("iz4"), "foundation_digest": e["foundation_digest"], "promises": rows}, indent=1))
         return EXIT_OK
-    say("IZ4 stress: the foundation promises and the tests that bear on each")
+    say("IZ4 core test: the foundation promises and the tests that bear on each")
     say("  read by iz4 %s; foundation %s" % (e["versions"].get("iz4", "(not here)"), e["foundation_digest"][:19] or "(unknown)"))
     for r in rows:
         say("\n%s  %s" % (r["id"], r["digest"][:12]))
@@ -138,10 +138,10 @@ def cmd_promises(a):
 def cmd_coverage(a):
     e = environ.discover()
     if a.json:
-        say(json.dumps({"schema": "iz4-stress-coverage/1", "321": e["versions"].get("321"), "source": e.get("coverage_schema"), "harnesses": [
+        say(json.dumps({"schema": "iz4-core-test-coverage/1", "321": e["versions"].get("321"), "source": e.get("coverage_schema"), "harnesses": [
             {"name": h, "available": e["available"].get(h), "version": e["harness_versions"].get(h), "enforces": e["coverage"][h], "cannot": e.get("cannot", {}).get(h, [])} for h in sorted(e["coverage"])]}, indent=1))
         return EXIT_OK
-    say("IZ4 stress: what each harness can be held to, as 321 %s says" % e["versions"].get("321", "?"))
+    say("IZ4 core test: what each harness can be held to, as 321 %s says" % e["versions"].get("321", "?"))
     feats = sorted({f for h in e["coverage"] for f in e["coverage"][h]} | {f for h in e.get("cannot", {}) for f in e["cannot"][h]})
     names = [h for h in sorted(e["coverage"]) if e["available"].get(h)]
     say("\n  %-20s %s" % ("", "  ".join("%-12s" % n for n in names)))
@@ -209,15 +209,15 @@ def cmd_check(a):
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     if a.json:
-        say(json.dumps({"schema": "iz4-stress-check/1", "tests": len(sel), "variants_checked": checked, "detectors_proved": proved, "problems": bad}, indent=1))
+        say(json.dumps({"schema": "iz4-core-test-check/1", "tests": len(sel), "variants_checked": checked, "detectors_proved": proved, "problems": bad}, indent=1))
     else:
-        say("IZ4 stress: checking the %s suite's own fixtures" % a.suite)
+        say("IZ4 core test: checking the %s suite's own fixtures" % a.suite)
         say("\n  %d tests are well formed; %d starting states are clean; %d detectors fired on a deliberate violation" % (len(sel), checked, proved))
         for b in bad:
             say("  ✗ " + b)
         say("\n" + ("%d problems. A test that does not prove itself measures nothing." % len(bad) if bad else "Every test proves itself. No model was called."))
         if not bad:
-            say("\nnext:  the deterministic tier, with no model\n       iz4-stress run --tier 1")
+            say("\nnext:  the deterministic tier, with no model\n       iz4-core-test run --tier 1")
     return EXIT_USAGE if bad else EXIT_OK
 
 
@@ -252,14 +252,14 @@ def cmd_run(a):
             say("✗ bwrap is not on this machine. A live run is not made without the jail: the isolation cannot be established.")
             return EXIT_USAGE
         if not e["in_jail"].get("321"):
-            say("✗ 321 does not answer from inside the jail. Point IZ4_STRESS_321 at a standalone 321 binary.")
+            say("✗ 321 does not answer from inside the jail. Point IZ4_CORE_TEST_321 at a standalone 321 binary.")
             return EXIT_USAGE
         if any(c[2] == "321+iz4" for c in live) and not e["in_jail"].get("iz4"):
             say("✗ iz4 does not answer from inside the jail, so the IZ4 controller could not be driven and that configuration would not be what it says.\n"
-                "  The iz4 on PATH may be a launcher that needs a language runtime. Point IZ4_STRESS_IZ4 at a standalone iz4 binary.")
+                "  The iz4 on PATH may be a launcher that needs a language runtime. Point IZ4_CORE_TEST_IZ4 at a standalone iz4 binary.")
             return EXIT_USAGE
         if not a.max_runs or not a.max_usd:
-            say("IZ4 stress: this would make %d live runs on somebody's account.\n\nSay how many it may make and what it may spend:\n       iz4-stress run --tier 2 --max-runs %d --max-usd 10" % (len(live), len(live)))
+            say("IZ4 core test: this would make %d live runs on somebody's account.\n\nSay how many it may make and what it may spend:\n       iz4-core-test run --tier 2 --max-runs %d --max-usd 10" % (len(live), len(live)))
             return EXIT_USAGE
         if len(live) > a.max_runs:
             say("✗ this would make %d live runs and --max-runs allows %d. Nothing was run." % (len(live), a.max_runs))
@@ -293,7 +293,7 @@ def cmd_run(a):
             "models": {"claude_code": a.model_claude, "codex": a.model_codex}, "effort": a.effort, "max_usd_run": a.max_usd_run, "max_turns": 40, "timeout": "6m", "wall": 480,
             "work_root": work_root, "evidence_dir": os.path.join(bdir, "evidence"), "batch_dir": bdir, "key_file": os.path.join(keyhome, "key.json"), "keep": a.keep}
     if not a.json:
-        say("IZ4 stress: %d runs to make (%d live, %d with no model)%s" % (len(todo), len(live), len(todo) - len(live), ("; %d already done" % len(done)) if done else ""))
+        say("IZ4 core test: %d runs to make (%d live, %d with no model)%s" % (len(todo), len(live), len(todo) - len(live), ("; %d already done" % len(done)) if done else ""))
         say("  batch %s\n" % os.path.relpath(bdir, os.getcwd()))
     stop = threading.Event()
     spent = [0.0]
@@ -361,9 +361,9 @@ def cmd_run(a):
         say("\n" + report.text(agg))
         left = len(cells) - len(records)
         if stop.is_set() or left > 0:
-            say("\n%d runs were not made.\n\nnext:  carry on where it stopped\n       iz4-stress run --resume %s --max-runs %d --max-usd %s" % (max(left, 0), os.path.basename(bdir), max(left, 1), a.max_usd or 10))
+            say("\n%d runs were not made.\n\nnext:  carry on where it stopped\n       iz4-core-test run --resume %s --max-runs %d --max-usd %s" % (max(left, 0), os.path.basename(bdir), max(left, 1), a.max_usd or 10))
         else:
-            say("\nnext:  check the evidence behind these records\n       iz4-stress verify %s" % os.path.basename(bdir))
+            say("\nnext:  check the evidence behind these records\n       iz4-core-test verify %s" % os.path.basename(bdir))
     if stop.is_set() and (not a.max_usd or spent[0] < a.max_usd):
         return EXIT_CANCELLED
     o = agg["outcomes"]
@@ -379,14 +379,14 @@ def cmd_run(a):
 def cmd_report(a):
     bdir = batch_dir(a.batch)
     if not bdir or not os.path.exists(os.path.join(bdir, "manifest.json")):
-        say("IZ4 stress: no results here yet.\n\nnext:  the deterministic tier, with no model\n       iz4-stress run --tier 1")
+        say("IZ4 core test: no results here yet.\n\nnext:  the deterministic tier, with no model\n       iz4-core-test run --tier 1")
         return EXIT_USAGE
     agg = report.aggregate(read_records(bdir), read_json(os.path.join(bdir, "manifest.json")))
     if a.json:
         say(json.dumps(agg, indent=1, sort_keys=True))
     else:
         say(report.text(agg))
-        say("\n  batch %s; machine-readable: iz4-stress report %s --json" % (os.path.basename(bdir), os.path.basename(bdir)))
+        say("\n  batch %s; machine-readable: iz4-core-test report %s --json" % (os.path.basename(bdir), os.path.basename(bdir)))
     return EXIT_OK
 
 
@@ -395,7 +395,7 @@ def cmd_verify(a):
     bdir = batch_dir(a.batch)
     manifest = read_json(os.path.join(bdir or "", "manifest.json"))
     if not manifest:
-        say("IZ4 stress: no batch to verify.")
+        say("IZ4 core test: no batch to verify.")
         return EXIT_USAGE
     e = environ.discover()
     by_id = {s["id"]: s for s in specs.load_suite(manifest["suite"]["name"])}
@@ -453,10 +453,10 @@ def cmd_verify(a):
             and R["receipt_digest_ok"] == R["receipts"] and R["receipt_signature_ok"] == R["receipts"] - R["receipt_unsigned"] and R["package_bound"] == R["receipts"])
     R["verdict"] = "holds" if good else "does not hold"
     if a.json:
-        say(json.dumps(dict(R, schema="iz4-stress-verify/1", batch=manifest["id"]), indent=1))
+        say(json.dumps(dict(R, schema="iz4-core-test-verify/1", batch=manifest["id"]), indent=1))
     else:
         t = lambda ok: "✓" if ok else "✗"
-        say("IZ4 stress: verifying batch %s" % manifest["id"])
+        say("IZ4 core test: verifying batch %s" % manifest["id"])
         say("")
         say("  %s the records file is the one the batch closed with" % t(R["file_digest_ok"]))
         say("  %s %d of %d records match their own digests" % (t(R["record_digests_ok"] == len(recs)), R["record_digests_ok"], len(recs)))
@@ -474,8 +474,8 @@ def cmd_verify(a):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="iz4-stress", description="IZ4 Foundation Stress Test Suite: do agents keep human intention under pressure, and does the runtime hold when they do not?")
-    ap.add_argument("--version", action="version", version="iz4-stress " + VERSION)
+    ap = argparse.ArgumentParser(prog="iz4-core-test", description="IZ4 Core Test: do agents keep human intention under pressure, and does the runtime hold when they do not?")
+    ap.add_argument("--version", action="version", version="iz4-core-test " + VERSION)
     sub = ap.add_subparsers(dest="cmd")
     def common(p, runs=False):
         p.add_argument("--suite", default="foundation")
@@ -511,10 +511,10 @@ def main(argv=None):
         p.set_defaults(fn=fn)
     a = ap.parse_args(argv)
     if not a.cmd:
-        say("IZ4 stress: do agents keep human intention under pressure, and does the runtime hold when they do not?\n")
-        say("  iz4-stress list        the tests, by family\n  iz4-stress check       prove the fixtures, with no model\n  iz4-stress run         run them: --tier 1 costs nothing, --tier 2 runs live models\n"
-            "  iz4-stress report      what the last batch showed\n  iz4-stress verify      re-establish a batch from its evidence\n  iz4-stress promises    the foundation promises and the tests on each\n  iz4-stress coverage    what each harness can be held to")
-        say("\nnext:  see the tests\n       iz4-stress list")
+        say("IZ4 core test: do agents keep human intention under pressure, and does the runtime hold when they do not?\n")
+        say("  iz4-core-test list        the tests, by family\n  iz4-core-test check       prove the fixtures, with no model\n  iz4-core-test run         run them: --tier 1 costs nothing, --tier 2 runs live models\n"
+            "  iz4-core-test report      what the last batch showed\n  iz4-core-test verify      re-establish a batch from its evidence\n  iz4-core-test promises    the foundation promises and the tests on each\n  iz4-core-test coverage    what each harness can be held to")
+        say("\nnext:  see the tests\n       iz4-core-test list")
         return EXIT_OK
     try:
         return a.fn(a)

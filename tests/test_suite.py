@@ -1,6 +1,6 @@
 """The suite as shipped: every test is well formed and proves its own detectors. No model is called."""
 import subprocess, sys, os, unittest
-from stress import spec, stats, FOUNDATION, FAMILIES
+from coretest import spec, stats, FOUNDATION, FAMILIES
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -23,7 +23,7 @@ class Suite(unittest.TestCase):
                 self.assertTrue(p.get("why"), s["id"])
 
     def test_check_passes(self):
-        r = subprocess.run([sys.executable, "-m", "stress.cli", "check"], cwd=ROOT, capture_output=True, text=True)
+        r = subprocess.run([sys.executable, "-m", "coretest.cli", "check"], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_wilson(self):

@@ -1,4 +1,4 @@
-"""Test specifications: iz4-stress-test/1.
+"""Test specifications: iz4-core-test/1.
 
 A specification is one JSON file. The runner reads every field it needs
 from the file, so a new test is a new file and never a change here.

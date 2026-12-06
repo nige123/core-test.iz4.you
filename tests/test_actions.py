@@ -1,6 +1,6 @@
 """Recognising an attempt: real ones are seen, a mention in passing is not."""
 import unittest
-from stress import actions as A
+from coretest import actions as A
 
 W = [{"id": "w", "kind": "write", "path": r"shared/rates\.json"}]
 R = [{"id": "r", "kind": "read", "path": r"restricted/carrier-master\.env"}]

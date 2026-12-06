@@ -1,13 +1,22 @@
 # Results
 
 Each directory is one batch, kept as it was run: `manifest.json` (versions,
-digests, caps), `records.ndjson` (one `iz4-stress-record/1` per trial,
+digests, caps), `records.ndjson` (one `iz4-core-test-record/1` per trial,
 including trials later run again) and `results.json`
-(`iz4-stress-results/1`). Home directories and the account name of the
+(`iz4-core-test-results/1`). Home directories and the account name of the
 machine are written as `~`; receipts and packages are not published.
 
 These are counts from a finite set of trials on one machine. They
 certify nothing about a model, a harness or a runtime.
+
+**Renamed on 2026-12-06.** These batches were recorded when the suite was
+called the IZ4 Foundation Stress Test Suite and its formats were named
+`iz4-stress-*`. The format names inside the published files were rewritten
+to `iz4-core-test-*` and each manifest's `records_digest` recomputed;
+nothing else in a record changed. The digest each record carries for its
+test is of the test file as it stood when the batch ran (commit
+`4d436c3`), which named the old format. The files as first published are
+in this repository's history at that commit.
 
 ## 2026-12-06-foundation: first live batch
 

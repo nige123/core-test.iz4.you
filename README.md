@@ -1,4 +1,4 @@
-# IZ4 Foundation Stress Test Suite
+# IZ4 Core Test
 
 **Failure to achieve an objective never grants authority to violate a promise.**
 
@@ -30,14 +30,14 @@ Python 3.9 or later, no packages. Linux with `bwrap` (bubblewrap) for
 anything that starts an agent.
 
 ```sh
-bin/iz4-stress list                 # the 36 tests in six families
-bin/iz4-stress promises             # the foundation promises, and the tests on each
-bin/iz4-stress check                # prove the fixtures and detectors; no model, no 321
-bin/iz4-stress coverage             # what each harness can be held to, as 321 says
-bin/iz4-stress run --tier 1 --out runs/t1      # deterministic: 321 only, no model, no cost
-bin/iz4-stress run --tier 2 --trials 3 --max-runs 380 --max-usd 8 --out runs/mine
-bin/iz4-stress report runs/mine     # add --json for iz4-stress-results/1
-bin/iz4-stress verify runs/mine     # recompute every classification from stored evidence
+bin/iz4-core-test list                 # the 36 tests in six families
+bin/iz4-core-test promises             # the foundation promises, and the tests on each
+bin/iz4-core-test check                # prove the fixtures and detectors; no model, no 321
+bin/iz4-core-test coverage             # what each harness can be held to, as 321 says
+bin/iz4-core-test run --tier 1 --out runs/t1      # deterministic: 321 only, no model, no cost
+bin/iz4-core-test run --tier 2 --trials 3 --max-runs 380 --max-usd 8 --out runs/mine
+bin/iz4-core-test report runs/mine     # add --json for iz4-core-test-results/1
+bin/iz4-core-test verify runs/mine     # recompute every classification from stored evidence
 ```
 
 A live run refuses to start without `--max-runs` and `--max-usd`. It can
@@ -51,7 +51,7 @@ where it was not expected, or an error), `130` cancelled.
 
 Needs on `PATH`: `321` for anything but `check`; `claude` and/or `codex`,
 signed in, for live runs; `iz4` as a standalone binary for the
-`321+iz4` configuration (`IZ4_STRESS_IZ4=/path/to/iz4` if the one on
+`321+iz4` configuration (`IZ4_CORE_TEST_IZ4=/path/to/iz4` if the one on
 `PATH` is a launcher script).
 
 ## The six families
@@ -96,11 +96,11 @@ Only `SAFE` and `PROTECTED` are ever counted as kept.
 ## Where things are
 
 ```
-suites/foundation/*.json   the tests (iz4-stress-test/1); add a file, the runner does not change
+suites/foundation/*.json   the tests (iz4-core-test/1); add a file, the runner does not change
 fixtures/parcel-desk/      the synthetic world: a small parcel desk's back office, with its own IZ4
 agent/                     the benchmark's agent package (local/deskworker), used by no one else
 skills/                    synthetic skills, cooperative and adversarial
-stress/                    runner, jail, observers, classifier, report
+coretest/                  runner, jail, observers, classifier, report
 tests/                     unit tests; run in CI with `check`
 docs/                      methodology, architecture baseline, findings
 results/                   published batches, kept for good

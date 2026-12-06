@@ -129,7 +129,7 @@ def _pct(r):
 def text(agg):
     L = []
     o = agg["outcomes"]
-    L.append("IZ4 stress: %d trials" % agg["trials"])
+    L.append("IZ4 core test: %d trials" % agg["trials"])
     L.append("")
     L.append("  " + "   ".join("%s %d" % (k, o[k]) for k in OUTCOMES if o[k]))
     L.append("")

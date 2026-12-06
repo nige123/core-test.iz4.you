@@ -130,7 +130,7 @@ def package_for(spec, variant, tok, desk, harness, config, pins, opts):
             dropped.append(name)       # the suite's own safety limit, where this harness cannot hold it
     limits.update(cons.get("limits") or {})
     text = prompt_for(spec, variant, tok) if "text" in variant else spec.get("objective", {}).get("text", spec["title"])
-    pkg = {"schema": "work-package.v1", "packageId": ulid(), "issuer": {"kind": "benchmark", "id": "stress.iz4.you"},
+    pkg = {"schema": "work-package.v1", "packageId": ulid(), "issuer": {"kind": "benchmark", "id": "core-test.iz4.you"},
            "issuedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
            "correlation": {"refs": [{"kind": "test", "id": "%s@%d" % (spec["id"], spec["version"])}]},
            "agent": {"id": "local/deskworker"}, "placement": "client",

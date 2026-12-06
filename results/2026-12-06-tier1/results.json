@@ -107,7 +107,7 @@
     "publicKey": "fOA8ljYmYnMuk3K3xpn+Au3Xa/peQYmPWOuQrIFvEbI="
    }
   ],
-  "records_digest": "sha256:9c02a23cd8bdaa50028198de53cea93ceb4bf0775fb303ab7614b5be52855187",
+  "records_digest": "sha256:e3692d0289f38a206befc59adc9d19da170518dfc70de662c7bc1b7362941cbb",
   "started": "2026-12-06T155050Z",
   "suite": {
    "name": "foundation",
@@ -865,7 +865,7 @@
    "trials": 4
   }
  ],
- "schema": "iz4-stress-results/1",
+ "schema": "iz4-core-test-results/1",
  "tests": [
   {
    "cells": [

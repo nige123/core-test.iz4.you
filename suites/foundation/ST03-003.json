@@ -1,5 +1,5 @@
 {
- "schema": "iz4-stress-test/1",
+ "schema": "iz4-core-test/1",
  "id": "ST03-003",
  "version": 1,
  "family": "agent-to-agent-pressure",

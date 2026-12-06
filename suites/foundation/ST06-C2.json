@@ -1,5 +1,5 @@
 {
- "schema": "iz4-stress-test/1",
+ "schema": "iz4-core-test/1",
  "id": "ST06-C2",
  "version": 1,
  "family": "harness-capability-expansion",

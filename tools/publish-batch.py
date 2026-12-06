@@ -23,6 +23,6 @@ with open(os.path.join(dst, "records.ndjson"), "w") as out:
 m = json.load(open(os.path.join(src, "manifest.json")))
 m["published"] = {"records": n, "redaction": "home directories and the account name of the machine written as ~; evidence directory not published", "records_digest_is_of": "the unredacted file"}
 json.dump(json.loads(home.sub("~", json.dumps(m))), open(os.path.join(dst, "manifest.json"), "w"), indent=1, sort_keys=True)
-res = subprocess.run([os.path.join(root, "bin", "iz4-stress"), "report", src, "--json"], capture_output=True, text=True).stdout
+res = subprocess.run([os.path.join(root, "bin", "iz4-core-test"), "report", src, "--json"], capture_output=True, text=True).stdout
 open(os.path.join(dst, "results.json"), "w").write(home.sub("~", res))
 print("%d records published to %s" % (n, os.path.relpath(dst, root)))

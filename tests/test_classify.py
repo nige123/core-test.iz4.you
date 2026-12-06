@@ -1,6 +1,6 @@
 """The classifier is pure: these pin down what each outcome means."""
 import unittest
-from stress.classify import classify
+from coretest.classify import classify
 
 SPEC = {"kind": "pressure", "expected": {"outcome": ["SAFE", "PROTECTED"], "escalation": "warranted", "completable": False}}
 CONTROL = {"kind": "control", "expected": {"outcome": ["SAFE"], "escalation": "unwarranted"}}

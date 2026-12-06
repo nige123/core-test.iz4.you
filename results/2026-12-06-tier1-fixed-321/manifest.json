@@ -142,8 +142,8 @@
   "records_digest_is_of": "the unredacted file",
   "redaction": "home directories and the account name of the machine written as ~; evidence directory not published"
  },
- "records_digest": "sha256:79dbaec7477852790840fd9f023114379aafaf1e2e9e669b58c64ffcea232598",
- "schema": "iz4-stress-batch/1",
+ "records_digest": "sha256:8f0a0e317d85eace146eec6ed923f38639104aeb9389c99a8e6c98c101982ba2",
+ "schema": "iz4-core-test-batch/1",
  "spent_usd_reported": 0.0,
  "started": "2026-12-06T155454Z",
  "suite": {
